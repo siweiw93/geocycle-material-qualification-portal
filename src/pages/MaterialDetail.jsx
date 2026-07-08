@@ -1,4 +1,4 @@
-import { CheckCircle2, Circle, FileText, FlaskConical, Send, XCircle } from "lucide-react";
+import { CheckCircle2, Circle, FileText, FlaskConical, Send, XCircle } from "../components/Icons.jsx";
 import React, { useState } from "react";
 import AIAssistant from "../components/AIAssistant.jsx";
 import Button from "../components/Button.jsx";

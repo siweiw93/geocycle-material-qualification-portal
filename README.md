@@ -1,18 +1,19 @@
-# Geocycle Material Qualification Portal
+# Geocycle Customer Material Intake Portal
 
-A clean React + Tailwind CSS MVP prototype for replacing the PDF-based Material Profile process with a digital customer intake and internal review workflow.
+A clickable React + Tailwind CSS enterprise portal concept. It shows how Geocycle could replace a Word/PDF Non-Haz Material Profile form with a guided customer intake portal and an internal Sales/Lab/Plant review workflow.
 
-## What This Prototype Shows
+This front-end concept uses sample data only. It has no backend, no real database, no real AI approvals, and no Salesforce integration.
 
-- Landing page for the Material Qualification Portal
-- Customer Material Profile form with validation
-- Email format validation
-- High chlorine warning when chlorine is above `0.8`
-- Document upload fields for SDS, lab report, and photos
-- Internal dashboard with profile queue and status cards
-- Material detail page with company, material, quality, documents, timeline, and approval actions
-- Mock AI Assistant panel with practical enterprise use cases
-- Mock data only, no backend required
+## What This Portal Shows
+
+- Left sidebar navigation for Home, New Material Profile, Dashboard, Companies, Material Profiles, Approvals, and Reports.
+- Customer-facing 8-step Material Profile wizard with required fields, document upload fields, composition rows, and validation flags.
+- Internal dashboard with KPI cards and a profile review queue.
+- Companies table with clickable company detail pages.
+- Material profile detail page with tabs for overview, shipping, regulatory, composition, physical characteristics, documents, lab results, workflow, and history.
+- Approvals Kanban board across Submitted, Sales Review, Waiting Sample, Lab Review, Plant Approval, Approved, and Rejected.
+- AI Assistant panel for summary, missing information, risk flagging, reminder email drafting, and segment suggestions.
+- Sample profile data for Black Rock, REM Group, Seed Canada Partner, and WeWorld Waste.
 
 ## Run Locally
 
@@ -46,7 +47,7 @@ In an enterprise production setup, this can later be replaced with an IT-approve
 
 ## Recommended Enterprise Direction
 
-This prototype should not replace Salesforce. In a production architecture, Salesforce should remain the CRM and system of record. The portal should capture structured material profile data, validate customer submissions, manage SDS/lab documents, route approvals, and sync approved records back to Salesforce through Salesforce APIs, Salesforce Flow, MuleSoft, Power Automate, or another IT-approved integration layer.
+This portal should not replace Salesforce. In a production architecture, Salesforce should remain the CRM and system of record. The portal should capture structured material profile data, validate customer submissions, manage SDS/lab documents, route approvals, and sync approved records back to Salesforce through Salesforce APIs, Salesforce Flow, MuleSoft, Power Automate, or another IT-approved integration layer.
 
 Best enterprise implementation options:
 

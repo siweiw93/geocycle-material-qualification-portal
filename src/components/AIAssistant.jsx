@@ -1,5 +1,5 @@
 import React from "react";
-import { Bot, Mail, Megaphone, SearchCheck, ShieldAlert, WandSparkles } from "lucide-react";
+import { Bot, Mail, Megaphone, SearchCheck, ShieldAlert, WandSparkles } from "./Icons.jsx";
 import Button from "./Button.jsx";
 import Card from "./Card.jsx";
 
@@ -14,7 +14,7 @@ const prompts = [
     label: "Identify missing fields",
     icon: WandSparkles,
     response:
-      "Mock review: confirm SDS upload, lab report availability, contact phone, and any special handling notes. Missing items should trigger an automated customer reminder before Lab Review."
+      "Review: confirm SDS upload, lab report availability, contact phone, and any special handling notes. Missing items should trigger an automated customer reminder before Lab Review."
   },
   {
     label: "Flag potential quality risks",
@@ -48,7 +48,7 @@ export default function AIAssistant({ selectedPrompt, setSelectedPrompt }) {
           </div>
           <div>
             <h3 className="font-bold text-slate-900">AI Assistant</h3>
-            <p className="text-sm text-slate-600">Mock responses for MVP demonstration</p>
+            <p className="text-sm text-slate-600">Assistant responses for material review support</p>
           </div>
         </div>
       </div>
@@ -70,7 +70,7 @@ export default function AIAssistant({ selectedPrompt, setSelectedPrompt }) {
         })}
 
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">Mock AI Response</p>
+          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">AI Response</p>
           <p className="text-sm leading-6 text-slate-700">{activePrompt.response}</p>
         </div>
       </div>

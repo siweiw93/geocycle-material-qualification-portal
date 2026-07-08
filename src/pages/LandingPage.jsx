@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, BarChart3, Database, FileCheck2, Workflow } from "lucide-react";
+import { ArrowRight, BarChart3, Database, FileCheck2, Workflow } from "../components/Icons.jsx";
 import Button from "../components/Button.jsx";
 import Card from "../components/Card.jsx";
 
@@ -16,7 +16,7 @@ export default function LandingPage({ onNavigate }) {
       <section className="grid gap-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-soft lg:grid-cols-[1fr_420px] lg:p-10">
         <div className="flex flex-col justify-center">
           <p className="mb-4 inline-flex w-fit rounded-full bg-brand-50 px-3 py-1 text-sm font-bold text-brand-700 ring-1 ring-brand-100">
-            MVP prototype for Salesforce-connected onboarding
+            Salesforce-connected onboarding concept
           </p>
           <h1 className="max-w-3xl text-4xl font-black tracking-normal text-slate-950 sm:text-5xl">
             Geocycle Material Qualification Portal

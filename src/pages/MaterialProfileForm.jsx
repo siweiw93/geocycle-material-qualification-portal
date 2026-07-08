@@ -1,4 +1,4 @@
-import { AlertTriangle, FileUp, Save, Send } from "lucide-react";
+import { AlertTriangle, FileUp, Save, Send } from "../components/Icons.jsx";
 import React, { useState } from "react";
 import Button from "../components/Button.jsx";
 import Card from "../components/Card.jsx";
