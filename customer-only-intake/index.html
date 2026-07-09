@@ -15,20 +15,24 @@
       --line: #d8e1ee;
       --paper: #ffffff;
       --page: #f8fafc;
+      --page-blue: #f3f7ff;
       --good: #047857;
       --warn: #b45309;
       --bad: #b91c1c;
-      --shadow: 0 18px 45px rgba(15, 23, 42, .08);
+      --shadow: 0 20px 50px rgba(15, 23, 42, .1);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      background: var(--page);
+      background:
+        radial-gradient(circle at top right, rgba(219, 234, 254, .85), transparent 34rem),
+        linear-gradient(180deg, var(--page-blue), var(--page) 18rem);
       color: var(--ink);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.45;
+      font-size: 17px;
+      line-height: 1.5;
     }
 
     button, input, select, textarea { font: inherit; }
@@ -36,16 +40,16 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       background: rgba(255, 255, 255, .96);
       border-bottom: 1px solid var(--line);
       backdrop-filter: blur(12px);
     }
 
     .topbar-inner {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 16px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -59,57 +63,80 @@
     }
 
     .brand-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
       background: var(--brand);
       color: white;
       font-weight: 900;
-      letter-spacing: 0;
     }
 
-    .brand-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .brand-subtitle {
-      margin: 2px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-    }
+    .brand-title { margin: 0; font-size: 17px; font-weight: 900; }
+    .brand-subtitle { margin: 2px 0 0; color: var(--muted); font-size: 14px; font-weight: 700; }
 
     .status-chip {
       border: 1px solid #bfdbfe;
       background: var(--brand-soft);
       color: var(--brand-dark);
       border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 13px;
-      font-weight: 800;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 900;
       white-space: nowrap;
     }
 
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .font-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: white;
+      padding: 6px 10px;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 850;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, .05);
+    }
+
+    .font-control select {
+      min-height: 30px;
+      width: auto;
+      border: 0;
+      border-radius: 999px;
+      padding: 2px 6px;
+      background: transparent;
+      color: var(--brand-dark);
+      font-weight: 900;
+      box-shadow: none;
+    }
+
     main {
-      max-width: 1220px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 34px 24px 56px;
+      padding: 36px 28px 64px;
     }
 
     .intro {
-      margin-bottom: 24px;
+      margin-bottom: 26px;
       display: grid;
-      gap: 8px;
+      gap: 10px;
     }
 
     .eyebrow {
       margin: 0;
       color: var(--brand-dark);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 900;
       letter-spacing: .05em;
       text-transform: uppercase;
@@ -117,96 +144,141 @@
 
     h1 {
       margin: 0;
-      max-width: 760px;
-      font-size: 34px;
+      max-width: 850px;
+      font-size: 42px;
       line-height: 1.1;
       letter-spacing: 0;
     }
 
     .intro p:last-child {
       margin: 0;
-      max-width: 780px;
+      max-width: 920px;
       color: #475569;
-      font-size: 16px;
+      font-size: 18px;
     }
 
     .layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 290px;
-      gap: 22px;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 24px;
       align-items: start;
     }
 
-    .form-stack {
-      display: grid;
-      gap: 22px;
-    }
-
-    .card {
+    .panel {
       background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 12px;
       box-shadow: var(--shadow);
+    }
+
+    .wizard {
       padding: 22px;
     }
 
-    .card h2 {
-      margin: 0 0 18px;
-      font-size: 21px;
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .step-button {
+      min-height: 72px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      color: #475569;
+      padding: 12px 12px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .step-button.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      box-shadow: inset 0 0 0 1px rgba(29, 78, 216, .1);
+    }
+
+    .step-button small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .section {
+      display: none;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+    }
+
+    .section.active { display: block; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 26px;
       line-height: 1.2;
     }
 
     .section-note {
-      margin: -8px 0 18px;
+      margin: 8px 0 0;
       color: var(--muted);
+      font-size: 16px;
+      max-width: 820px;
+    }
+
+    .step-count {
+      color: var(--brand-dark);
       font-size: 14px;
+      font-weight: 900;
+      white-space: nowrap;
     }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
-    .grid.three {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .grid.five {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    .field {
-      display: grid;
-      gap: 7px;
-    }
-
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .field { display: grid; gap: 8px; }
     .field.full { grid-column: 1 / -1; }
 
     label {
       color: #334155;
-      font-size: 14px;
-      font-weight: 800;
+      font-size: 15px;
+      font-weight: 900;
     }
 
-    .required::after {
-      content: " *";
-      color: var(--bad);
-    }
+    .required::after { content: " *"; color: var(--bad); }
 
     input, select, textarea {
       width: 100%;
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 9px;
       background: white;
       color: var(--ink);
-      padding: 10px 12px;
+      min-height: 48px;
+      padding: 12px 14px;
       outline: none;
       transition: border-color .15s ease, box-shadow .15s ease;
     }
 
     textarea {
-      min-height: 96px;
+      min-height: 112px;
       resize: vertical;
     }
 
@@ -215,34 +287,98 @@
       box-shadow: 0 0 0 4px #dbeafe;
     }
 
-    .upload-grid {
+    .field.invalid input,
+    .field.invalid select,
+    .field.invalid textarea {
+      border-color: #ef4444;
+      background: #fff7f7;
+    }
+
+    .error {
+      display: none;
+      color: var(--bad);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .field.invalid .error { display: block; }
+
+    .checkbox-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .check-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f8fafc;
+      padding: 14px;
+      font-weight: 850;
+    }
+
+    .check-card input,
+    .cert-card input {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+
+    .composition-row {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr)) auto;
+      gap: 12px;
+      align-items: end;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f8fafc;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .icon-button {
+      width: 48px;
+      height: 48px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: white;
+      color: #475569;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .upload-box {
       border: 1px dashed #cbd5e1;
-      border-radius: 10px;
+      border-radius: 12px;
       background: #f8fafc;
-      padding: 15px;
+      padding: 18px;
     }
 
     .upload-title {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 14px;
       font-weight: 900;
       color: #1e293b;
     }
 
     .upload-icon {
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       display: grid;
       place-items: center;
-      border-radius: 8px;
+      border-radius: 9px;
       background: var(--brand-soft);
       color: var(--brand);
       font-weight: 900;
@@ -251,41 +387,41 @@
     .selected-file {
       margin: 8px 0 0;
       color: var(--brand-dark);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
       overflow-wrap: anywhere;
     }
 
-    .consent {
+    .cert-card {
       display: flex;
       gap: 12px;
       align-items: flex-start;
-    }
-
-    .consent input {
-      width: 17px;
-      height: 17px;
-      margin-top: 2px;
-      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      padding: 16px;
+      margin: 20px 0;
+      font-weight: 800;
     }
 
     .actions {
       display: flex;
-      justify-content: flex-end;
-      gap: 12px;
-      padding-top: 18px;
-      margin-top: 18px;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 22px;
+      margin-top: 22px;
       border-top: 1px solid var(--line);
     }
 
     .button {
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 9px;
       background: white;
       color: #334155;
-      min-height: 42px;
-      padding: 9px 16px;
+      min-height: 48px;
+      padding: 10px 18px;
       font-weight: 900;
+      font-size: 16px;
       cursor: pointer;
       box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
     }
@@ -297,29 +433,30 @@
     }
 
     .button.primary:hover { background: var(--brand-dark); }
+    .button:disabled { opacity: .45; cursor: not-allowed; }
 
     .side {
       display: grid;
-      gap: 16px;
+      gap: 18px;
       position: sticky;
-      top: 92px;
+      top: 98px;
     }
 
     .mini-card {
       background: white;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 18px;
+      border-radius: 12px;
+      padding: 20px;
       box-shadow: 0 12px 30px rgba(15, 23, 42, .06);
     }
 
     .mini-card h3 {
       margin: 0 0 12px;
-      font-size: 16px;
+      font-size: 18px;
     }
 
     .progress {
-      height: 10px;
+      height: 12px;
       border-radius: 999px;
       background: #e2e8f0;
       overflow: hidden;
@@ -339,22 +476,46 @@
       gap: 10px;
       margin-top: 9px;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
     }
 
-    .checklist {
+    .flag-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .flag {
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .flag.good {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .flag.warn {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .summary-list {
       display: grid;
       gap: 9px;
       color: #334155;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
     }
 
-    .checklist span {
+    .summary-list span {
       display: flex;
-      gap: 9px;
       align-items: center;
+      gap: 9px;
     }
 
     .dot {
@@ -367,59 +528,117 @@
 
     .dot.done { background: var(--good); }
 
-    .notice {
-      border-radius: 10px;
-      border: 1px solid #bfdbfe;
-      background: var(--brand-soft);
-      color: #1e3a8a;
-      padding: 13px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .error {
-      display: none;
-      margin-top: 6px;
-      color: var(--bad);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .field.invalid input,
-    .field.invalid select,
-    .field.invalid textarea {
-      border-color: #ef4444;
-      background: #fff7f7;
-    }
-
-    .field.invalid .error { display: block; }
-
     .banner {
       display: none;
-      border-radius: 10px;
-      margin-bottom: 18px;
-      padding: 14px;
-      font-weight: 800;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      padding: 16px;
+      font-weight: 900;
     }
 
     .banner.show { display: block; }
     .banner.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
     .banner.success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-    .banner.warning { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
 
-    @media (max-width: 1020px) {
-      .layout { grid-template-columns: 1fr; }
-      .side { position: static; }
-      .grid.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .signature-card {
+      display: grid;
+      gap: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 18px;
     }
 
-    @media (max-width: 720px) {
+    .signature-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(260px, .8fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .signature-pad-wrap {
+      display: grid;
+      gap: 10px;
+    }
+
+    .signature-pad {
+      width: 100%;
+      height: 190px;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      background: white;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .signature-hint {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .signature-preview {
+      display: none;
+      max-width: 100%;
+      max-height: 130px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      padding: 8px;
+    }
+
+    .signature-preview.show {
+      display: block;
+    }
+
+    .signature-tools {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    body.font-small { font-size: 16px; }
+    body.font-large { font-size: 19px; }
+    body.font-xlarge { font-size: 21px; }
+    body.font-large h1 { font-size: 48px; }
+    body.font-xlarge h1 { font-size: 54px; }
+    body.font-large .section-head h2 { font-size: 30px; }
+    body.font-xlarge .section-head h2 { font-size: 34px; }
+    body.font-large label,
+    body.font-large .step-button,
+    body.font-large .summary-list,
+    body.font-large .flag { font-size: 16px; }
+    body.font-xlarge label,
+    body.font-xlarge .step-button,
+    body.font-xlarge .summary-list,
+    body.font-xlarge .flag { font-size: 18px; }
+    body.font-large input,
+    body.font-large select,
+    body.font-large textarea,
+    body.font-large .button { min-height: 54px; }
+    body.font-xlarge input,
+    body.font-xlarge select,
+    body.font-xlarge textarea,
+    body.font-xlarge .button { min-height: 60px; }
+
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 1fr; }
+      .side { position: static; }
+      .grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
       .topbar-inner { align-items: flex-start; flex-direction: column; }
-      main { padding: 26px 16px 40px; }
-      h1 { font-size: 28px; }
-      .grid, .grid.three, .grid.five, .upload-grid { grid-template-columns: 1fr; }
+      .top-actions { justify-content: flex-start; }
+      main { padding: 24px 16px 40px; }
+      h1 { font-size: 31px; }
+      .grid, .grid.three, .grid.four, .doc-grid, .checkbox-grid, .composition-row { grid-template-columns: 1fr; }
+      .signature-grid { grid-template-columns: 1fr; }
       .actions { flex-direction: column-reverse; }
       .button { width: 100%; }
+      .step-button { min-height: auto; }
     }
   </style>
 </head>
@@ -433,7 +652,18 @@
           <p class="brand-subtitle">Customer Material Intake</p>
         </div>
       </div>
-      <div class="status-chip">Secure customer submission</div>
+      <div class="top-actions">
+        <label class="font-control" for="fontSizeSelect">
+          Font size
+          <select id="fontSizeSelect" aria-label="Choose page font size">
+            <option value="standard">Standard</option>
+            <option value="small">Small</option>
+            <option value="large">Large</option>
+            <option value="xlarge">Extra large</option>
+          </select>
+        </label>
+        <div class="status-chip">Secure customer submission</div>
+      </div>
     </div>
   </header>
 
@@ -441,171 +671,200 @@
     <section class="intro">
       <p class="eyebrow">Customer Portal</p>
       <h1>Customer Material Profile Form</h1>
-      <p>Submit your company, material, chemistry, and supporting document information for Geocycle review.</p>
+      <p>Submit generator, billing, shipping, material, regulatory, composition, physical characteristic, document, and certification information for Geocycle review.</p>
     </section>
 
     <div class="layout">
-      <form id="profileForm" class="form-stack" novalidate>
+      <section class="panel wizard">
         <div id="formBanner" class="banner"></div>
 
-        <section class="card">
-          <h2>Company Information</h2>
-          <div class="grid">
-            <div class="field" data-field="companyName">
-              <label class="required" for="companyName">Company Name</label>
-              <input id="companyName" name="companyName" placeholder="Company name" required>
-              <div class="error">Company Name is required.</div>
-            </div>
-            <div class="field" data-field="contactName">
-              <label class="required" for="contactName">Contact Name</label>
-              <input id="contactName" name="contactName" placeholder="Primary contact" required>
-              <div class="error">Contact Name is required.</div>
-            </div>
-            <div class="field" data-field="email">
-              <label class="required" for="email">Email</label>
-              <input id="email" name="email" type="email" placeholder="name@company.com" required>
-              <div class="error">Enter a valid email address.</div>
-            </div>
-            <div class="field" data-field="phone">
-              <label class="required" for="phone">Phone</label>
-              <input id="phone" name="phone" placeholder="Phone number" required>
-              <div class="error">Phone is required.</div>
-            </div>
-            <div class="field full" data-field="address">
-              <label class="required" for="address">Address</label>
-              <input id="address" name="address" placeholder="Street, city, province, postal code" required>
-              <div class="error">Address is required.</div>
-            </div>
-          </div>
-        </section>
+        <nav class="steps" aria-label="Material profile form steps">
+          <button class="step-button active" type="button" data-step="0">1. Generator<small>Company and contact</small></button>
+          <button class="step-button" type="button" data-step="1">2. Billing<small>Invoice information</small></button>
+          <button class="step-button" type="button" data-step="2">3. Shipping<small>Transport details</small></button>
+          <button class="step-button" type="button" data-step="3">4. Material<small>Source and volume</small></button>
+          <button class="step-button" type="button" data-step="4">5. Regulatory<small>Exclusions checklist</small></button>
+          <button class="step-button" type="button" data-step="5">6. Composition<small>Components and percentages</small></button>
+          <button class="step-button" type="button" data-step="6">7. Physical<small>Characteristics</small></button>
+          <button class="step-button" type="button" data-step="7">8. Documents<small>Certification</small></button>
+        </nav>
 
-        <section class="card">
-          <h2>Material Information</h2>
-          <div class="grid three">
-            <div class="field" data-field="materialName">
-              <label class="required" for="materialName">Material Name</label>
-              <input id="materialName" name="materialName" placeholder="Material name" required>
-              <div class="error">Material Name is required.</div>
+        <form id="profileForm" novalidate>
+          <section class="section active" data-section="0">
+            <div class="section-head">
+              <div>
+                <h2>Generator / Company Information</h2>
+                <p class="section-note">Tell us who generates the material and who Geocycle should contact for technical questions.</p>
+              </div>
+              <span class="step-count">Step 1 of 8</span>
             </div>
-            <div class="field" data-field="materialType">
-              <label class="required" for="materialType">Material Type</label>
-              <select id="materialType" name="materialType" required>
-                <option value="">Select one</option>
-                <option>Shingles</option>
-                <option>Plastics</option>
-                <option>Biomass</option>
-                <option>Seeds</option>
-                <option>Tires</option>
-                <option>Solvents</option>
-                <option>Other</option>
-              </select>
-              <div class="error">Material Type is required.</div>
+            <div class="grid three">
+              <div class="field" data-field="generatorName"><label class="required" for="generatorName">Generator Name</label><input id="generatorName" name="generatorName" required><div class="error">Generator Name is required.</div></div>
+              <div class="field full" data-field="facilityAddress"><label class="required" for="facilityAddress">Facility Address</label><input id="facilityAddress" name="facilityAddress" required><div class="error">Facility Address is required.</div></div>
+              <div class="field" data-field="province"><label class="required" for="province">Province</label><select id="province" name="province" required><option value="">Select one</option><option>Ontario</option><option>Quebec</option><option>Nova Scotia</option><option>Alberta</option><option>British Columbia</option></select><div class="error">Province is required.</div></div>
+              <div class="field" data-field="postalCode"><label class="required" for="postalCode">Postal Code</label><input id="postalCode" name="postalCode" required><div class="error">Postal Code is required.</div></div>
+              <div class="field" data-field="technicalContact"><label class="required" for="technicalContact">Technical Contact</label><input id="technicalContact" name="technicalContact" required><div class="error">Technical Contact is required.</div></div>
+              <div class="field" data-field="phone"><label class="required" for="phone">Phone</label><input id="phone" name="phone" required><div class="error">Phone is required.</div></div>
+              <div class="field" data-field="email"><label class="required" for="email">Email</label><input id="email" name="email" type="email" required><div class="error">Enter a valid Email.</div></div>
             </div>
-            <div class="field" data-field="annualVolume">
-              <label class="required" for="annualVolume">Annual Volume</label>
-              <input id="annualVolume" name="annualVolume" type="number" min="0" placeholder="Tonnes/year" required>
-              <div class="error">Annual Volume is required.</div>
-            </div>
-            <div class="field" data-field="monthlyVolume">
-              <label class="required" for="monthlyVolume">Monthly Volume</label>
-              <input id="monthlyVolume" name="monthlyVolume" type="number" min="0" placeholder="Tonnes/month" required>
-              <div class="error">Monthly Volume is required.</div>
-            </div>
-            <div class="field" data-field="physicalState">
-              <label class="required" for="physicalState">Physical State</label>
-              <select id="physicalState" name="physicalState" required>
-                <option value="">Select one</option>
-                <option>Solid</option>
-                <option>Liquid</option>
-                <option>Powder</option>
-                <option>Mixed</option>
-              </select>
-              <div class="error">Physical State is required.</div>
-            </div>
-            <div class="field" data-field="plant">
-              <label class="required" for="plant">Intended Facility</label>
-              <select id="plant" name="plant" required>
-                <option value="">Select one</option>
-                <option>Brookfield</option>
-                <option>Bath</option>
-                <option>St-Constant</option>
-                <option>Mississauga</option>
-                <option>Other</option>
-              </select>
-              <div class="error">Intended Facility is required.</div>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <section class="card">
-          <h2>Quality / Chemistry Information</h2>
-          <p class="section-note">Provide values from available lab analysis. If a value is unknown, enter the best available estimate.</p>
-          <div class="grid five">
-            <div class="field" data-field="heatValue">
-              <label class="required" for="heatValue">Heat Value</label>
-              <input id="heatValue" name="heatValue" type="number" min="0" step="0.01" placeholder="MJ/kg" required>
-              <div class="error">Heat Value is required.</div>
+          <section class="section" data-section="1">
+            <div class="section-head">
+              <div>
+                <h2>Billing Information</h2>
+                <p class="section-note">Provide the billing account and invoice contact for this material profile.</p>
+              </div>
+              <span class="step-count">Step 2 of 8</span>
             </div>
-            <div class="field" data-field="moisture">
-              <label class="required" for="moisture">Moisture %</label>
-              <input id="moisture" name="moisture" type="number" min="0" step="0.01" placeholder="%" required>
-              <div class="error">Moisture % is required.</div>
+            <div class="grid three">
+              <div class="field" data-field="billingCompany"><label class="required" for="billingCompany">Billing Company</label><input id="billingCompany" name="billingCompany" required><div class="error">Billing Company is required.</div></div>
+              <div class="field full" data-field="billingAddress"><label class="required" for="billingAddress">Billing Address</label><input id="billingAddress" name="billingAddress" required><div class="error">Billing Address is required.</div></div>
+              <div class="field" data-field="billingContact"><label class="required" for="billingContact">Billing Contact</label><input id="billingContact" name="billingContact" required><div class="error">Billing Contact is required.</div></div>
+              <div class="field" data-field="billingPhone"><label class="required" for="billingPhone">Billing Phone</label><input id="billingPhone" name="billingPhone" required><div class="error">Billing Phone is required.</div></div>
+              <div class="field" data-field="billingEmail"><label class="required" for="billingEmail">Billing Email</label><input id="billingEmail" name="billingEmail" type="email" required><div class="error">Enter a valid Billing Email.</div></div>
             </div>
-            <div class="field" data-field="ash">
-              <label class="required" for="ash">Ash %</label>
-              <input id="ash" name="ash" type="number" min="0" step="0.01" placeholder="%" required>
-              <div class="error">Ash % is required.</div>
-            </div>
-            <div class="field" data-field="chlorine">
-              <label class="required" for="chlorine">Chlorine %</label>
-              <input id="chlorine" name="chlorine" type="number" min="0" step="0.01" placeholder="%" required>
-              <div class="error">Chlorine % is required.</div>
-            </div>
-            <div class="field" data-field="sulfur">
-              <label class="required" for="sulfur">Sulfur %</label>
-              <input id="sulfur" name="sulfur" type="number" min="0" step="0.01" placeholder="%" required>
-              <div class="error">Sulfur % is required.</div>
-            </div>
-            <div class="field full">
-              <label for="notes">Notes</label>
-              <textarea id="notes" name="notes" placeholder="Special handling, known contaminants, operational notes, or quality concerns."></textarea>
-            </div>
-          </div>
-          <div id="chlorineWarning" class="banner warning">High chlorine level detected. Geocycle may request additional quality review.</div>
-        </section>
+          </section>
 
-        <section class="card">
-          <h2>Documents</h2>
-          <div class="upload-grid">
-            <div class="upload-box">
-              <div class="upload-title"><span class="upload-icon">↑</span>Upload SDS</div>
-              <input id="sds" name="sds" type="file">
-              <p class="selected-file" data-file="sds"></p>
+          <section class="section" data-section="2">
+            <div class="section-head">
+              <div>
+                <h2>Shipping Information</h2>
+                <p class="section-note">Describe how the material is classified, packaged, and shipped to the intended facility.</p>
+              </div>
+              <span class="step-count">Step 3 of 8</span>
             </div>
-            <div class="upload-box">
-              <div class="upload-title"><span class="upload-icon">↑</span>Upload Lab Report</div>
-              <input id="labReport" name="labReport" type="file">
-              <p class="selected-file" data-file="labReport"></p>
+            <div class="grid four">
+              <div class="field"><label for="shippingName">Shipping Name</label><input id="shippingName" name="shippingName"></div>
+              <div class="field"><label for="hazardClass">Hazard Class</label><input id="hazardClass" name="hazardClass" placeholder="N/A if not applicable"></div>
+              <div class="field"><label for="unId">UN/NA ID</label><input id="unId" name="unId" placeholder="N/A if not applicable"></div>
+              <div class="field"><label for="packingGroup">Packing Group</label><input id="packingGroup" name="packingGroup" placeholder="N/A if not applicable"></div>
+              <div class="field"><label for="rq">RQ</label><select id="rq" name="rq"><option>No</option><option>Yes</option></select></div>
+              <div class="field"><label for="containerType">Container Type</label><input id="containerType" name="containerType" placeholder="Tanker, drum, tote, bin"></div>
+              <div class="field"><label for="quantity">Quantity</label><input id="quantity" name="quantity" placeholder="Tonnes, drums, totes"></div>
+              <div class="field"><label for="frequency">Frequency</label><input id="frequency" name="frequency" placeholder="Weekly, monthly, on demand"></div>
             </div>
-            <div class="upload-box">
-              <div class="upload-title"><span class="upload-icon">↑</span>Upload Photos</div>
-              <input id="photos" name="photos" type="file" multiple>
-              <p class="selected-file" data-file="photos"></p>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <section class="card">
-          <label class="consent" for="consent">
-            <input id="consent" name="consent" type="checkbox">
-            <span>I confirm that the information provided is accurate to the best of my knowledge.</span>
-          </label>
+          <section class="section" data-section="3">
+            <div class="section-head">
+              <div>
+                <h2>Material Information</h2>
+                <p class="section-note">Explain what the material is, how it is generated, and where it may be received.</p>
+              </div>
+              <span class="step-count">Step 4 of 8</span>
+            </div>
+            <div class="grid three">
+              <div class="field" data-field="materialName"><label class="required" for="materialName">Material Name</label><input id="materialName" name="materialName" required><div class="error">Material Name is required.</div></div>
+              <div class="field" data-field="process"><label class="required" for="process">Process Generating Material</label><input id="process" name="process" required><div class="error">Process Generating Material is required.</div></div>
+              <div class="field" data-field="materialQuantity"><label class="required" for="materialQuantity">Material Quantity Available</label><input id="materialQuantity" name="materialQuantity" required placeholder="Tonnes/year"><div class="error">Material Quantity Available is required.</div></div>
+              <div class="field"><label for="odor">Odor</label><input id="odor" name="odor"></div>
+              <div class="field" data-field="intendedFacility"><label class="required" for="intendedFacility">Intended Facility</label><select id="intendedFacility" name="intendedFacility" required><option value="">Select one</option><option>Brookfield</option><option>St-Constant</option><option>Bath</option><option>Exshaw</option><option>Other</option></select><div class="error">Intended Facility is required.</div></div>
+              <div class="field"><label for="chlorine">Chlorine % / Quality Risk Field</label><input id="chlorine" name="chlorine" type="number" min="0" step="0.01" placeholder="> 0.8 triggers quality review"></div>
+            </div>
+          </section>
+
+          <section class="section" data-section="4">
+            <div class="section-head">
+              <div>
+                <h2>Regulatory Checklist</h2>
+                <p class="section-note">Select any category that applies. A checked item may require additional review by Geocycle.</p>
+              </div>
+              <span class="step-count">Step 5 of 8</span>
+            </div>
+            <div class="checkbox-grid" id="regulatoryGrid"></div>
+          </section>
+
+          <section class="section" data-section="5">
+            <div class="section-head">
+              <div>
+                <h2>Material Composition</h2>
+                <p class="section-note">Add one row per component or ingredient. Percentages can be approximate ranges.</p>
+              </div>
+              <span class="step-count">Step 6 of 8</span>
+            </div>
+            <div id="compositionRows"></div>
+            <button class="button" type="button" id="addComposition">Add Component Row</button>
+          </section>
+
+          <section class="section" data-section="6">
+            <div class="section-head">
+              <div>
+                <h2>Physical Characteristics</h2>
+                <p class="section-note">Provide phase, appearance, percentages, density, flash point, and energy information where available.</p>
+              </div>
+              <span class="step-count">Step 7 of 8</span>
+            </div>
+            <div class="grid four">
+              <div class="field"><label for="numberOfPhases">Number of Phases</label><input id="numberOfPhases" name="numberOfPhases"></div>
+              <div class="field"><label for="color">Color</label><input id="color" name="color"></div>
+              <div class="field"><label for="liquidPercent">Liquid %</label><input id="liquidPercent" name="liquidPercent"></div>
+              <div class="field"><label for="sludgePercent">Sludge %</label><input id="sludgePercent" name="sludgePercent"></div>
+              <div class="field"><label for="solidPercent">Solid %</label><input id="solidPercent" name="solidPercent"></div>
+              <div class="field"><label for="powderPercent">Powder %</label><input id="powderPercent" name="powderPercent"></div>
+              <div class="field"><label for="gasPercent">Gas %</label><input id="gasPercent" name="gasPercent"></div>
+              <div class="field"><label for="specificGravity">Specific Gravity</label><input id="specificGravity" name="specificGravity"></div>
+              <div class="field"><label for="density">Density</label><input id="density" name="density"></div>
+              <div class="field"><label for="ashPercent">Ash %</label><input id="ashPercent" name="ashPercent"></div>
+              <div class="field"><label for="flashPoint">Flash Point</label><input id="flashPoint" name="flashPoint"></div>
+              <div class="field"><label for="boilingPoint">Boiling Point</label><input id="boilingPoint" name="boilingPoint"></div>
+              <div class="field"><label for="calorificValue">Calorific Value</label><input id="calorificValue" name="calorificValue"></div>
+              <div class="field"><label for="heatedOnArrival">Heated on Arrival</label><select id="heatedOnArrival" name="heatedOnArrival"><option value="">Select one</option><option>Yes</option><option>No</option></select></div>
+            </div>
+          </section>
+
+          <section class="section" data-section="7">
+            <div class="section-head">
+              <div>
+                <h2>Documents and Certification</h2>
+                <p class="section-note">Attach supporting files and certify that the submitted information is accurate.</p>
+              </div>
+              <span class="step-count">Step 8 of 8</span>
+            </div>
+            <div class="doc-grid">
+              <div class="upload-box"><div class="upload-title"><span class="upload-icon">↑</span>SDS</div><input id="sds" name="sds" type="file"><p class="selected-file" data-file="sds"></p></div>
+              <div class="upload-box"><div class="upload-title"><span class="upload-icon">↑</span>Lab Report</div><input id="labReport" name="labReport" type="file"><p class="selected-file" data-file="labReport"></p></div>
+              <div class="upload-box"><div class="upload-title"><span class="upload-icon">↑</span>Photos</div><input id="photos" name="photos" type="file" multiple><p class="selected-file" data-file="photos"></p></div>
+              <div class="upload-box"><div class="upload-title"><span class="upload-icon">↑</span>Material Composition Attachment</div><input id="compositionAttachment" name="compositionAttachment" type="file"><p class="selected-file" data-file="compositionAttachment"></p></div>
+            </div>
+            <label class="cert-card" for="certification">
+              <input id="certification" name="certification" type="checkbox">
+              <span>I certify the information is accurate to the best of my knowledge.</span>
+            </label>
+            <div class="field" data-field="signature">
+              <label class="required">Digital Signature</label>
+              <div class="signature-card">
+                <div class="signature-grid">
+                  <div class="signature-pad-wrap">
+                    <canvas id="signaturePad" class="signature-pad" aria-label="Handwritten signature pad"></canvas>
+                    <p class="signature-hint">Use your mouse, trackpad, Apple Pencil, or finger to write your signature.</p>
+                    <div class="signature-tools">
+                      <button class="button" type="button" id="clearSignature">Clear signature</button>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="signatureUpload">Upload handwritten signature image</label>
+                    <input id="signatureUpload" name="signatureUpload" type="file" accept=".png,.jpg,.jpeg,.webp">
+                    <img id="signaturePreview" class="signature-preview" alt="Uploaded signature preview">
+                    <p class="signature-hint">Upload a scan or photo of your own handwritten signature if preferred.</p>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="typedSignature">Typed full name</label>
+                  <input id="typedSignature" name="typedSignature" placeholder="Type full name as backup">
+                </div>
+              </div>
+              <input id="signature" name="signature" type="hidden" required>
+              <div class="error">Please draw, upload, or type a signature.</div>
+            </div>
+          </section>
+
           <div class="actions">
-            <button class="button" type="button" id="saveDraft">Save Draft</button>
-            <button class="button primary" type="submit">Submit Material Profile</button>
+            <button class="button" type="button" id="backBtn">Back</button>
+            <button class="button primary" type="button" id="nextBtn">Next Step</button>
           </div>
-        </section>
-      </form>
+        </form>
+      </section>
 
       <aside class="side">
         <section class="mini-card">
@@ -613,81 +872,316 @@
           <div class="progress"><span id="progressBar"></span></div>
           <div class="progress-label">
             <span id="progressText">0% complete</span>
-            <span id="missingText">16 fields left</span>
+            <span id="missingText">Required fields left</span>
           </div>
         </section>
+
+        <section class="mini-card">
+          <h3>Intake Validation</h3>
+          <div class="flag-list" id="flagList"></div>
+        </section>
+
         <section class="mini-card">
           <h3>Before You Submit</h3>
-          <div class="checklist">
-            <span><i class="dot" id="dotCompany"></i>Company contact entered</span>
-            <span><i class="dot" id="dotMaterial"></i>Material details entered</span>
-            <span><i class="dot" id="dotChemistry"></i>Chemistry values entered</span>
-            <span><i class="dot" id="dotConsent"></i>Customer confirmation checked</span>
+          <div class="summary-list">
+            <span><i class="dot" id="dotGenerator"></i>Generator and contact completed</span>
+            <span><i class="dot" id="dotBilling"></i>Billing information completed</span>
+            <span><i class="dot" id="dotMaterial"></i>Material information completed</span>
+            <span><i class="dot" id="dotDocs"></i>SDS and certification completed</span>
           </div>
-        </section>
-        <section class="mini-card notice">
-          After submission, Geocycle will review the material profile and contact you if additional information is needed.
         </section>
       </aside>
     </div>
   </main>
 
   <script>
-    const required = [
-      "companyName", "contactName", "email", "phone", "address",
-      "materialName", "materialType", "annualVolume", "monthlyVolume", "physicalState", "plant",
-      "heatValue", "moisture", "ash", "chlorine", "sulfur"
+    const form = document.querySelector("#profileForm");
+    const sections = [...document.querySelectorAll(".section")];
+    const stepButtons = [...document.querySelectorAll(".step-button")];
+    const backBtn = document.querySelector("#backBtn");
+    const nextBtn = document.querySelector("#nextBtn");
+    const banner = document.querySelector("#formBanner");
+    const flagList = document.querySelector("#flagList");
+    const fontSizeSelect = document.querySelector("#fontSizeSelect");
+    const signaturePad = document.querySelector("#signaturePad");
+    const signatureContext = signaturePad.getContext("2d");
+    const signatureInput = document.querySelector("#signature");
+    const signatureUpload = document.querySelector("#signatureUpload");
+    const signaturePreview = document.querySelector("#signaturePreview");
+    const typedSignature = document.querySelector("#typedSignature");
+    let currentStep = 0;
+    let drawingSignature = false;
+    let signatureHasInk = false;
+
+    const regulatoryItems = [
+      "Radioactive Waste",
+      "Electronic Waste",
+      "Infectious Waste",
+      "Batteries",
+      "Explosives",
+      "Pesticides/Herbicides",
+      "Asbestos",
+      "CEPA Regulated Waste",
+      "Municipal Waste"
     ];
 
-    const form = document.querySelector("#profileForm");
-    const banner = document.querySelector("#formBanner");
-    const chlorineWarning = document.querySelector("#chlorineWarning");
+    const requiredByStep = [
+      ["generatorName", "facilityAddress", "province", "postalCode", "technicalContact", "phone", "email"],
+      ["billingCompany", "billingAddress", "billingContact", "billingPhone", "billingEmail"],
+      [],
+      ["materialName", "process", "materialQuantity", "intendedFacility"],
+      [],
+      [],
+      [],
+      ["signature"]
+    ];
+
+    const allRequired = requiredByStep.flat();
 
     function value(name) {
       return String(form.elements[name]?.value ?? "").trim();
     }
 
-    function isEmailValid() {
-      const email = value("email");
-      return !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    function applyFontSize(size) {
+      document.body.classList.remove("font-small", "font-large", "font-xlarge");
+      if (size === "small") document.body.classList.add("font-small");
+      if (size === "large") document.body.classList.add("font-large");
+      if (size === "xlarge") document.body.classList.add("font-xlarge");
+      localStorage.setItem("geocycleCustomerFontSize", size);
+      resizeSignaturePad();
     }
 
-    function updateProgress() {
-      const filled = required.filter((field) => value(field)).length;
-      const percent = Math.round((filled / required.length) * 100);
-      document.querySelector("#progressBar").style.width = `${percent}%`;
-      document.querySelector("#progressText").textContent = `${percent}% complete`;
-      document.querySelector("#missingText").textContent = `${required.length - filled} fields left`;
-      document.querySelector("#dotCompany").classList.toggle("done", ["companyName", "contactName", "email", "phone", "address"].every(value));
-      document.querySelector("#dotMaterial").classList.toggle("done", ["materialName", "materialType", "annualVolume", "monthlyVolume", "physicalState", "plant"].every(value));
-      document.querySelector("#dotChemistry").classList.toggle("done", ["heatValue", "moisture", "ash", "chlorine", "sulfur"].every(value));
-      document.querySelector("#dotConsent").classList.toggle("done", form.elements.consent.checked);
-      chlorineWarning.classList.toggle("show", Number(value("chlorine")) > 0.8);
+    function setSignatureValue(source, detail = "") {
+      signatureInput.value = source ? `${source}${detail ? `: ${detail}` : ""}` : "";
+      updateProgress();
     }
 
-    function setBanner(type, message) {
-      banner.className = `banner ${type} show`;
-      banner.textContent = message;
-      banner.scrollIntoView({ behavior: "smooth", block: "start" });
+    function resizeSignaturePad() {
+      if (!signaturePad) return;
+      const rect = signaturePad.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      const previous = signatureHasInk ? signaturePad.toDataURL("image/png") : "";
+      signaturePad.width = Math.max(1, Math.floor(rect.width * ratio));
+      signaturePad.height = Math.max(1, Math.floor(rect.height * ratio));
+      signatureContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      signatureContext.lineCap = "round";
+      signatureContext.lineJoin = "round";
+      signatureContext.lineWidth = 2.6;
+      signatureContext.strokeStyle = "#0f172a";
+      if (previous) {
+        const image = new Image();
+        image.onload = () => signatureContext.drawImage(image, 0, 0, rect.width, rect.height);
+        image.src = previous;
+      }
     }
 
-    function validate() {
+    function signaturePoint(event) {
+      const rect = signaturePad.getBoundingClientRect();
+      const source = event.touches ? event.touches[0] : event;
+      return { x: source.clientX - rect.left, y: source.clientY - rect.top };
+    }
+
+    function startSignature(event) {
+      event.preventDefault();
+      drawingSignature = true;
+      const point = signaturePoint(event);
+      signatureContext.beginPath();
+      signatureContext.moveTo(point.x, point.y);
+    }
+
+    function drawSignature(event) {
+      if (!drawingSignature) return;
+      event.preventDefault();
+      const point = signaturePoint(event);
+      signatureContext.lineTo(point.x, point.y);
+      signatureContext.stroke();
+      signatureHasInk = true;
+      setSignatureValue("handwritten signature");
+    }
+
+    function stopSignature() {
+      drawingSignature = false;
+    }
+
+    function clearSignaturePad() {
+      signatureContext.clearRect(0, 0, signaturePad.width, signaturePad.height);
+      signatureHasInk = false;
+      signaturePreview.classList.remove("show");
+      signaturePreview.removeAttribute("src");
+      signatureUpload.value = "";
+      if (!typedSignature.value.trim()) setSignatureValue("");
+      else setSignatureValue("typed signature", typedSignature.value.trim());
+    }
+
+    function makeRegulatoryGrid() {
+      document.querySelector("#regulatoryGrid").innerHTML = regulatoryItems.map((item, index) => `
+        <label class="check-card">
+          <span>${item}</span>
+          <input type="checkbox" name="regulatory-${index}" value="${item}">
+        </label>
+      `).join("");
+    }
+
+    function makeCompositionRow(index) {
+      return `
+        <div class="composition-row" data-composition-row>
+          <div class="field"><label>Component Name</label><input name="componentName-${index}" placeholder="Component Name"></div>
+          <div class="field"><label>Typical %</label><input name="componentTypical-${index}" placeholder="Typical %"></div>
+          <div class="field"><label>Low %</label><input name="componentLow-${index}" placeholder="Low %"></div>
+          <div class="field"><label>High %</label><input name="componentHigh-${index}" placeholder="High %"></div>
+          <div class="field"><label>Unit</label><input name="componentUnit-${index}" value="%"></div>
+          <button class="icon-button" type="button" data-remove-row aria-label="Remove component row">×</button>
+        </div>
+      `;
+    }
+
+    function addCompositionRow() {
+      const holder = document.querySelector("#compositionRows");
+      holder.insertAdjacentHTML("beforeend", makeCompositionRow(holder.children.length));
+      updateProgress();
+    }
+
+    function requiredIsValid(field) {
+      if (field === "email" || field === "billingEmail") {
+        const text = value(field);
+        return text && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
+      }
+      return Boolean(value(field));
+    }
+
+    function validateStep(step) {
       let valid = true;
+      banner.className = "banner";
       document.querySelectorAll(".field.invalid").forEach((field) => field.classList.remove("invalid"));
-      required.forEach((field) => {
-        const wrapper = document.querySelector(`[data-field="${field}"]`);
-        if (!value(field)) {
-          wrapper?.classList.add("invalid");
+
+      requiredByStep[step].forEach((field) => {
+        if (!requiredIsValid(field)) {
+          document.querySelector(`[data-field="${field}"]`)?.classList.add("invalid");
           valid = false;
         }
       });
-      if (!isEmailValid()) {
-        document.querySelector('[data-field="email"]')?.classList.add("invalid");
+
+      if (step === 7 && !form.elements.certification.checked) {
         valid = false;
       }
-      if (!form.elements.consent.checked) valid = false;
+
+      if (!valid) {
+        showBanner("error", step === 7
+          ? "Please complete the required signature and certification before submitting."
+          : "Please complete the required fields before continuing."
+        );
+      }
       return valid;
     }
+
+    function showBanner(type, text) {
+      banner.className = `banner ${type} show`;
+      banner.textContent = text;
+      banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function showStep(step) {
+      currentStep = Math.max(0, Math.min(step, sections.length - 1));
+      sections.forEach((section, index) => section.classList.toggle("active", index === currentStep));
+      stepButtons.forEach((button, index) => button.classList.toggle("active", index === currentStep));
+      backBtn.disabled = currentStep === 0;
+      nextBtn.textContent = currentStep === sections.length - 1 ? "Submit Profile" : "Next Step";
+      banner.className = "banner";
+      updateProgress();
+      if (currentStep === 7) requestAnimationFrame(resizeSignaturePad);
+    }
+
+    function fileUploaded(name) {
+      return form.elements[name]?.files?.length > 0;
+    }
+
+    function updateFlags() {
+      const flags = [];
+      if (!fileUploaded("sds")) flags.push(["warn", "Missing SDS"]);
+      if (regulatoryItems.some((_, index) => form.elements[`regulatory-${index}`]?.checked)) flags.push(["warn", "Regulatory Review Required"]);
+      if (Number(value("chlorine")) > 0.8) flags.push(["warn", "Quality Review Required"]);
+
+      if (!flags.length) {
+        flags.push(["good", "No major flags in current data."]);
+      }
+
+      flagList.innerHTML = flags.map(([tone, text]) => `<div class="flag ${tone}">${text}</div>`).join("");
+    }
+
+    function updateProgress() {
+      const completed = allRequired.filter(requiredIsValid).length + (form.elements.certification?.checked ? 1 : 0);
+      const total = allRequired.length + 1;
+      const percent = Math.round((completed / total) * 100);
+      document.querySelector("#progressBar").style.width = `${percent}%`;
+      document.querySelector("#progressText").textContent = `${percent}% complete`;
+      document.querySelector("#missingText").textContent = `${total - completed} required left`;
+      document.querySelector("#dotGenerator").classList.toggle("done", requiredByStep[0].every(requiredIsValid));
+      document.querySelector("#dotBilling").classList.toggle("done", requiredByStep[1].every(requiredIsValid));
+      document.querySelector("#dotMaterial").classList.toggle("done", requiredByStep[3].every(requiredIsValid));
+      document.querySelector("#dotDocs").classList.toggle("done", fileUploaded("sds") && form.elements.certification.checked && requiredIsValid("signature"));
+      updateFlags();
+    }
+
+    makeRegulatoryGrid();
+    addCompositionRow();
+    applyFontSize(localStorage.getItem("geocycleCustomerFontSize") || "standard");
+    fontSizeSelect.value = localStorage.getItem("geocycleCustomerFontSize") || "standard";
+    resizeSignaturePad();
+
+    document.querySelector("#addComposition").addEventListener("click", addCompositionRow);
+    fontSizeSelect.addEventListener("change", (event) => applyFontSize(event.target.value));
+    window.addEventListener("resize", resizeSignaturePad);
+
+    signaturePad.addEventListener("mousedown", startSignature);
+    signaturePad.addEventListener("mousemove", drawSignature);
+    window.addEventListener("mouseup", stopSignature);
+    signaturePad.addEventListener("touchstart", startSignature, { passive: false });
+    signaturePad.addEventListener("touchmove", drawSignature, { passive: false });
+    window.addEventListener("touchend", stopSignature);
+    document.querySelector("#clearSignature").addEventListener("click", clearSignaturePad);
+
+    signatureUpload.addEventListener("change", () => {
+      const file = signatureUpload.files?.[0];
+      if (!file) {
+        if (!signatureHasInk && !typedSignature.value.trim()) setSignatureValue("");
+        return;
+      }
+      signaturePreview.src = URL.createObjectURL(file);
+      signaturePreview.classList.add("show");
+      setSignatureValue("uploaded signature", file.name);
+    });
+
+    typedSignature.addEventListener("input", () => {
+      const typed = typedSignature.value.trim();
+      if (typed) setSignatureValue("typed signature", typed);
+      else if (signatureHasInk) setSignatureValue("handwritten signature");
+      else if (signatureUpload.files?.[0]) setSignatureValue("uploaded signature", signatureUpload.files[0].name);
+      else setSignatureValue("");
+    });
+
+    document.querySelector("#compositionRows").addEventListener("click", (event) => {
+      if (!event.target.matches("[data-remove-row]")) return;
+      const rows = document.querySelectorAll("[data-composition-row]");
+      if (rows.length <= 1) return;
+      event.target.closest("[data-composition-row]").remove();
+      updateProgress();
+    });
+
+    backBtn.addEventListener("click", () => showStep(currentStep - 1));
+    nextBtn.addEventListener("click", () => {
+      if (!validateStep(currentStep)) return;
+      if (currentStep < sections.length - 1) {
+        showStep(currentStep + 1);
+        return;
+      }
+      showBanner("success", "Material profile submitted. Geocycle will review the information and follow up if anything else is needed.");
+    });
+
+    stepButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        showStep(Number(button.dataset.step));
+      });
+    });
 
     form.addEventListener("input", updateProgress);
     form.addEventListener("change", (event) => {
@@ -698,21 +1192,7 @@
       updateProgress();
     });
 
-    document.querySelector("#saveDraft").addEventListener("click", () => {
-      updateProgress();
-      setBanner("success", "Draft saved on this device for review.");
-    });
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!validate()) {
-        setBanner("error", "Please complete all required fields and confirm the information before submitting.");
-        return;
-      }
-      setBanner("success", "Material profile submitted. Geocycle will review the information and follow up if anything else is needed.");
-    });
-
-    updateProgress();
+    showStep(0);
   </script>
 </body>
 </html>
