@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geocycle Customer Material Profile Form</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --brand: #1d4ed8;
+      --brand-dark: #1e40af;
+      --brand-soft: #eff6ff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #d8e1ee;
+      --paper: #ffffff;
+      --page: #f8fafc;
+      --good: #047857;
+      --warn: #b45309;
+      --bad: #b91c1c;
+      --shadow: 0 18px 45px rgba(15, 23, 42, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, .96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--brand);
+      color: white;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .status-chip {
+      border: 1px solid #bfdbfe;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 34px 24px 56px;
+    }
+
+    .intro {
+      margin-bottom: 24px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--brand-dark);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .intro p:last-child {
+      margin: 0;
+      max-width: 780px;
+      color: #475569;
+      font-size: 16px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .form-stack {
+      display: grid;
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .card h2 {
+      margin: 0 0 18px;
+      font-size: 21px;
+      line-height: 1.2;
+    }
+
+    .section-note {
+      margin: -8px 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid.five {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      color: #334155;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .required::after {
+      content: " *";
+      color: var(--bad);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 4px #dbeafe;
+    }
+
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .upload-box {
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      padding: 15px;
+    }
+
+    .upload-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-weight: 900;
+      color: #1e293b;
+    }
+
+    .upload-icon {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 900;
+    }
+
+    .selected-file {
+      margin: 8px 0 0;
+      color: var(--brand-dark);
+      font-size: 13px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .consent {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .consent input {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      flex: 0 0 auto;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      padding-top: 18px;
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .button {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: white;
+      color: #334155;
+      min-height: 42px;
+      padding: 9px 16px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+    }
+
+    .button.primary {
+      border-color: var(--brand);
+      background: var(--brand);
+      color: white;
+    }
+
+    .button.primary:hover { background: var(--brand-dark); }
+
+    .side {
+      display: grid;
+      gap: 16px;
+      position: sticky;
+      top: 92px;
+    }
+
+    .mini-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, .06);
+    }
+
+    .mini-card h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .progress {
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--brand);
+      transition: width .2s ease;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 9px;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .checklist span {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #94a3b8;
+      flex: 0 0 auto;
+    }
+
+    .dot.done { background: var(--good); }
+
+    .notice {
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+      background: var(--brand-soft);
+      color: #1e3a8a;
+      padding: 13px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .error {
+      display: none;
+      margin-top: 6px;
+      color: var(--bad);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .field.invalid input,
+    .field.invalid select,
+    .field.invalid textarea {
+      border-color: #ef4444;
+      background: #fff7f7;
+    }
+
+    .field.invalid .error { display: block; }
+
+    .banner {
+      display: none;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      padding: 14px;
+      font-weight: 800;
+    }
+
+    .banner.show { display: block; }
+    .banner.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .banner.success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .banner.warning { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+
+    @media (max-width: 1020px) {
+      .layout { grid-template-columns: 1fr; }
+      .side { position: static; }
+      .grid.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner { align-items: flex-start; flex-direction: column; }
+      main { padding: 26px 16px 40px; }
+      h1 { font-size: 28px; }
+      .grid, .grid.three, .grid.five, .upload-grid { grid-template-columns: 1fr; }
+      .actions { flex-direction: column-reverse; }
+      .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">GC</div>
+        <div>
+          <p class="brand-title">Geocycle</p>
+          <p class="brand-subtitle">Customer Material Intake</p>
+        </div>
+      </div>
+      <div class="status-chip">Secure customer submission</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Customer Portal</p>
+      <h1>Customer Material Profile Form</h1>
+      <p>Submit your company, material, chemistry, and supporting document information for Geocycle review.</p>
+    </section>
+
+    <div class="layout">
+      <form id="profileForm" class="form-stack" novalidate>
+        <div id="formBanner" class="banner"></div>
+
+        <section class="card">
+          <h2>Company Information</h2>
+          <div class="grid">
+            <div class="field" data-field="companyName">
+              <label class="required" for="companyName">Company Name</label>
+              <input id="companyName" name="companyName" placeholder="Company name" required>
+              <div class="error">Company Name is required.</div>
+            </div>
+            <div class="field" data-field="contactName">
+              <label class="required" for="contactName">Contact Name</label>
+              <input id="contactName" name="contactName" placeholder="Primary contact" required>
+              <div class="error">Contact Name is required.</div>
+            </div>
+            <div class="field" data-field="email">
+              <label class="required" for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="name@company.com" required>
+              <div class="error">Enter a valid email address.</div>
+            </div>
+            <div class="field" data-field="phone">
+              <label class="required" for="phone">Phone</label>
+              <input id="phone" name="phone" placeholder="Phone number" required>
+              <div class="error">Phone is required.</div>
+            </div>
+            <div class="field full" data-field="address">
+              <label class="required" for="address">Address</label>
+              <input id="address" name="address" placeholder="Street, city, province, postal code" required>
+              <div class="error">Address is required.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Material Information</h2>
+          <div class="grid three">
+            <div class="field" data-field="materialName">
+              <label class="required" for="materialName">Material Name</label>
+              <input id="materialName" name="materialName" placeholder="Material name" required>
+              <div class="error">Material Name is required.</div>
+            </div>
+            <div class="field" data-field="materialType">
+              <label class="required" for="materialType">Material Type</label>
+              <select id="materialType" name="materialType" required>
+                <option value="">Select one</option>
+                <option>Shingles</option>
+                <option>Plastics</option>
+                <option>Biomass</option>
+                <option>Seeds</option>
+                <option>Tires</option>
+                <option>Solvents</option>
+                <option>Other</option>
+              </select>
+              <div class="error">Material Type is required.</div>
+            </div>
+            <div class="field" data-field="annualVolume">
+              <label class="required" for="annualVolume">Annual Volume</label>
+              <input id="annualVolume" name="annualVolume" type="number" min="0" placeholder="Tonnes/year" required>
+              <div class="error">Annual Volume is required.</div>
+            </div>
+            <div class="field" data-field="monthlyVolume">
+              <label class="required" for="monthlyVolume">Monthly Volume</label>
+              <input id="monthlyVolume" name="monthlyVolume" type="number" min="0" placeholder="Tonnes/month" required>
+              <div class="error">Monthly Volume is required.</div>
+            </div>
+            <div class="field" data-field="physicalState">
+              <label class="required" for="physicalState">Physical State</label>
+              <select id="physicalState" name="physicalState" required>
+                <option value="">Select one</option>
+                <option>Solid</option>
+                <option>Liquid</option>
+                <option>Powder</option>
+                <option>Mixed</option>
+              </select>
+              <div class="error">Physical State is required.</div>
+            </div>
+            <div class="field" data-field="plant">
+              <label class="required" for="plant">Intended Facility</label>
+              <select id="plant" name="plant" required>
+                <option value="">Select one</option>
+                <option>Brookfield</option>
+                <option>Bath</option>
+                <option>St-Constant</option>
+                <option>Mississauga</option>
+                <option>Other</option>
+              </select>
+              <div class="error">Intended Facility is required.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Quality / Chemistry Information</h2>
+          <p class="section-note">Provide values from available lab analysis. If a value is unknown, enter the best available estimate.</p>
+          <div class="grid five">
+            <div class="field" data-field="heatValue">
+              <label class="required" for="heatValue">Heat Value</label>
+              <input id="heatValue" name="heatValue" type="number" min="0" step="0.01" placeholder="MJ/kg" required>
+              <div class="error">Heat Value is required.</div>
+            </div>
+            <div class="field" data-field="moisture">
+              <label class="required" for="moisture">Moisture %</label>
+              <input id="moisture" name="moisture" type="number" min="0" step="0.01" placeholder="%" required>
+              <div class="error">Moisture % is required.</div>
+            </div>
+            <div class="field" data-field="ash">
+              <label class="required" for="ash">Ash %</label>
+              <input id="ash" name="ash" type="number" min="0" step="0.01" placeholder="%" required>
+              <div class="error">Ash % is required.</div>
+            </div>
+            <div class="field" data-field="chlorine">
+              <label class="required" for="chlorine">Chlorine %</label>
+              <input id="chlorine" name="chlorine" type="number" min="0" step="0.01" placeholder="%" required>
+              <div class="error">Chlorine % is required.</div>
+            </div>
+            <div class="field" data-field="sulfur">
+              <label class="required" for="sulfur">Sulfur %</label>
+              <input id="sulfur" name="sulfur" type="number" min="0" step="0.01" placeholder="%" required>
+              <div class="error">Sulfur % is required.</div>
+            </div>
+            <div class="field full">
+              <label for="notes">Notes</label>
+              <textarea id="notes" name="notes" placeholder="Special handling, known contaminants, operational notes, or quality concerns."></textarea>
+            </div>
+          </div>
+          <div id="chlorineWarning" class="banner warning">High chlorine level detected. Geocycle may request additional quality review.</div>
+        </section>
+
+        <section class="card">
+          <h2>Documents</h2>
+          <div class="upload-grid">
+            <div class="upload-box">
+              <div class="upload-title"><span class="upload-icon">↑</span>Upload SDS</div>
+              <input id="sds" name="sds" type="file">
+              <p class="selected-file" data-file="sds"></p>
+            </div>
+            <div class="upload-box">
+              <div class="upload-title"><span class="upload-icon">↑</span>Upload Lab Report</div>
+              <input id="labReport" name="labReport" type="file">
+              <p class="selected-file" data-file="labReport"></p>
+            </div>
+            <div class="upload-box">
+              <div class="upload-title"><span class="upload-icon">↑</span>Upload Photos</div>
+              <input id="photos" name="photos" type="file" multiple>
+              <p class="selected-file" data-file="photos"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <label class="consent" for="consent">
+            <input id="consent" name="consent" type="checkbox">
+            <span>I confirm that the information provided is accurate to the best of my knowledge.</span>
+          </label>
+          <div class="actions">
+            <button class="button" type="button" id="saveDraft">Save Draft</button>
+            <button class="button primary" type="submit">Submit Material Profile</button>
+          </div>
+        </section>
+      </form>
+
+      <aside class="side">
+        <section class="mini-card">
+          <h3>Completion</h3>
+          <div class="progress"><span id="progressBar"></span></div>
+          <div class="progress-label">
+            <span id="progressText">0% complete</span>
+            <span id="missingText">16 fields left</span>
+          </div>
+        </section>
+        <section class="mini-card">
+          <h3>Before You Submit</h3>
+          <div class="checklist">
+            <span><i class="dot" id="dotCompany"></i>Company contact entered</span>
+            <span><i class="dot" id="dotMaterial"></i>Material details entered</span>
+            <span><i class="dot" id="dotChemistry"></i>Chemistry values entered</span>
+            <span><i class="dot" id="dotConsent"></i>Customer confirmation checked</span>
+          </div>
+        </section>
+        <section class="mini-card notice">
+          After submission, Geocycle will review the material profile and contact you if additional information is needed.
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const required = [
+      "companyName", "contactName", "email", "phone", "address",
+      "materialName", "materialType", "annualVolume", "monthlyVolume", "physicalState", "plant",
+      "heatValue", "moisture", "ash", "chlorine", "sulfur"
+    ];
+
+    const form = document.querySelector("#profileForm");
+    const banner = document.querySelector("#formBanner");
+    const chlorineWarning = document.querySelector("#chlorineWarning");
+
+    function value(name) {
+      return String(form.elements[name]?.value ?? "").trim();
+    }
+
+    function isEmailValid() {
+      const email = value("email");
+      return !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function updateProgress() {
+      const filled = required.filter((field) => value(field)).length;
+      const percent = Math.round((filled / required.length) * 100);
+      document.querySelector("#progressBar").style.width = `${percent}%`;
+      document.querySelector("#progressText").textContent = `${percent}% complete`;
+      document.querySelector("#missingText").textContent = `${required.length - filled} fields left`;
+      document.querySelector("#dotCompany").classList.toggle("done", ["companyName", "contactName", "email", "phone", "address"].every(value));
+      document.querySelector("#dotMaterial").classList.toggle("done", ["materialName", "materialType", "annualVolume", "monthlyVolume", "physicalState", "plant"].every(value));
+      document.querySelector("#dotChemistry").classList.toggle("done", ["heatValue", "moisture", "ash", "chlorine", "sulfur"].every(value));
+      document.querySelector("#dotConsent").classList.toggle("done", form.elements.consent.checked);
+      chlorineWarning.classList.toggle("show", Number(value("chlorine")) > 0.8);
+    }
+
+    function setBanner(type, message) {
+      banner.className = `banner ${type} show`;
+      banner.textContent = message;
+      banner.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function validate() {
+      let valid = true;
+      document.querySelectorAll(".field.invalid").forEach((field) => field.classList.remove("invalid"));
+      required.forEach((field) => {
+        const wrapper = document.querySelector(`[data-field="${field}"]`);
+        if (!value(field)) {
+          wrapper?.classList.add("invalid");
+          valid = false;
+        }
+      });
+      if (!isEmailValid()) {
+        document.querySelector('[data-field="email"]')?.classList.add("invalid");
+        valid = false;
+      }
+      if (!form.elements.consent.checked) valid = false;
+      return valid;
+    }
+
+    form.addEventListener("input", updateProgress);
+    form.addEventListener("change", (event) => {
+      if (event.target.type === "file") {
+        const display = document.querySelector(`[data-file="${event.target.name}"]`);
+        if (display) display.textContent = event.target.files.length ? [...event.target.files].map((file) => file.name).join(", ") : "";
+      }
+      updateProgress();
+    });
+
+    document.querySelector("#saveDraft").addEventListener("click", () => {
+      updateProgress();
+      setBanner("success", "Draft saved on this device for review.");
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!validate()) {
+        setBanner("error", "Please complete all required fields and confirm the information before submitting.");
+        return;
+      }
+      setBanner("success", "Material profile submitted. Geocycle will review the information and follow up if anything else is needed.");
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>
