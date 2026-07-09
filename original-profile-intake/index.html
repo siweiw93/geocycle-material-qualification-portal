@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geocycle Non-Hazardous Material Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #196f3d;
+      --green-2: #2f8f56;
+      --ink: #1f2933;
+      --muted: #64748b;
+      --line: #d8dee8;
+      --paper: #ffffff;
+      --soft: #f4f7f1;
+      --warn: #a16207;
+      --bad: #b42318;
+      --good: #147d64;
+      --blue: #255c99;
+      --shadow: 0 12px 32px rgba(28, 42, 31, .12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #edf2ec;
+      line-height: 1.45;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background: #193b2f;
+      color: #f8fafc;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .brand {
+      display: grid;
+      gap: 8px;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(255, 255, 255, .7);
+      border-radius: 8px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 0;
+      color: #c9d8ce;
+      font-size: 13px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 10px;
+    }
+
+    .step {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px;
+      color: #e5eee8;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .step:hover,
+    .step.active {
+      background: rgba(255, 255, 255, .12);
+    }
+
+    .step.done .number {
+      background: #d8f3dc;
+      color: #193b2f;
+    }
+
+    .number {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .16);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .step small {
+      display: block;
+      color: #b7c8bd;
+      margin-top: 2px;
+    }
+
+    .sidebar-note {
+      margin-top: auto;
+      padding: 14px;
+      background: rgba(255, 255, 255, .1);
+      border-radius: 8px;
+      color: #d7e4da;
+      font-size: 13px;
+    }
+
+    main {
+      padding: 30px;
+      overflow: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .page-title h2 {
+      margin: 0 0 6px;
+      font-size: 26px;
+    }
+
+    .page-title p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .status-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill.good {
+      color: var(--good);
+      border-color: #a7d7c5;
+      background: #eefaf5;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-panel {
+      padding: 24px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .section h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .section-intro {
+      margin: 0 0 22px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .required::after {
+      content: " *";
+      color: var(--bad);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 10px 11px;
+      background: #ffffff;
+      color: var(--ink);
+      min-height: 42px;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 3px solid rgba(47, 143, 86, .18);
+      border-color: var(--green-2);
+    }
+
+    .check-row,
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+      padding-top: 4px;
+    }
+
+    .check-row label,
+    .radio-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+      color: #334155;
+    }
+
+    .check-row input,
+    .radio-row input {
+      width: 16px;
+      height: 16px;
+      min-height: 16px;
+      padding: 0;
+    }
+
+    .uploader {
+      border: 1px dashed #9fb4a7;
+      border-radius: 8px;
+      padding: 18px;
+      background: #f8fbf8;
+      display: grid;
+      gap: 8px;
+    }
+
+    .uploader strong {
+      color: #1f4d38;
+    }
+
+    .signature-pad {
+      min-height: 120px;
+      border: 1px dashed #9fb4a7;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      background: repeating-linear-gradient(0deg, #fff, #fff 28px, #f1f5f0 29px);
+    }
+
+    .actions {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+
+    .button {
+      min-height: 42px;
+      border: 1px solid #bdc8c0;
+      border-radius: 7px;
+      padding: 10px 14px;
+      background: #ffffff;
+      color: #1f3b2f;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .button.primary {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    .button.secondary {
+      background: #eef4ee;
+    }
+
+    .button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .side-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .side-panel {
+      padding: 18px;
+    }
+
+    .side-panel h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fbfcfb;
+    }
+
+    .metric b {
+      display: block;
+      font-size: 22px;
+      color: var(--green);
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 16px 1fr;
+      gap: 10px;
+      color: #334155;
+      font-size: 13px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      margin-top: 4px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .timeline-item.active .dot {
+      background: var(--green);
+      box-shadow: 0 0 0 5px rgba(47, 143, 86, .15);
+    }
+
+    .ai-box {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ai-result {
+      min-height: 72px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f7fafc;
+      border: 1px solid #dce5ef;
+      color: #334155;
+      font-size: 13px;
+    }
+
+    .notice {
+      border-left: 4px solid var(--warn);
+      padding: 12px;
+      background: #fffbeb;
+      color: #6f4e05;
+      border-radius: 6px;
+      font-size: 13px;
+      margin: 16px 0;
+    }
+
+    .summary {
+      display: grid;
+      gap: 12px;
+    }
+
+    .summary-row {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 12px;
+      border-bottom: 1px solid #edf2f7;
+      padding-bottom: 9px;
+      font-size: 14px;
+    }
+
+    .summary-row strong {
+      color: #475569;
+    }
+
+    .error-list {
+      display: none;
+      margin: 0 0 16px;
+      padding: 12px 12px 12px 28px;
+      background: #fef3f2;
+      border: 1px solid #fecdca;
+      color: var(--bad);
+      border-radius: 8px;
+    }
+
+    .error-list.show {
+      display: block;
+    }
+
+    @media (max-width: 1050px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .steps {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      main {
+        padding: 18px;
+      }
+
+      .topbar {
+        display: grid;
+      }
+
+      .steps,
+      .grid,
+      .grid.three {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">GC</div>
+        <h1>Geocycle Material Qualification</h1>
+        <p>Customer material profile intake</p>
+      </div>
+
+      <nav class="steps" aria-label="Form steps">
+        <button class="step active" data-step="0"><span class="number">1</span><span>Generator<small>Company and billing</small></span></button>
+        <button class="step" data-step="1"><span class="number">2</span><span>Material<small>Composition and logistics</small></span></button>
+        <button class="step" data-step="2"><span class="number">3</span><span>Documents<small>SDS and lab reports</small></span></button>
+        <button class="step" data-step="3"><span class="number">4</span><span>Certification<small>Signature and submit</small></span></button>
+        <button class="step" data-step="4"><span class="number">5</span><span>Review<small>Internal workflow</small></span></button>
+      </nav>
+
+      <div class="sidebar-note">
+        Replaces emailed PDFs with structured data, document upload, validation, Salesforce sync, and searchable review status.
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="page-title">
+          <h2>Non-Hazardous Material Profile</h2>
+          <p>Canada intake form for customer submission and internal approval.</p>
+        </div>
+        <div class="status-strip">
+          <span class="pill good">Salesforce-connected</span>
+          <span class="pill">Draft</span>
+          <span class="pill">Auto-validation on</span>
+        </div>
+      </header>
+
+      <div class="layout">
+        <section class="panel form-panel">
+          <ul id="errors" class="error-list"></ul>
+
+          <form id="profileForm">
+            <section class="section active" data-section="0">
+              <h3>A. Generator Information</h3>
+              <p class="section-intro">Customer and billing details used to create or update Salesforce account and contact records.</p>
+
+              <div class="grid">
+                <div class="field">
+                  <label class="required" for="companyName">Generator / Company Name</label>
+                  <input id="companyName" name="companyName" required placeholder="Example: ABC Manufacturing Inc.">
+                </div>
+                <div class="field">
+                  <label for="customerNumber">Customer Number</label>
+                  <input id="customerNumber" name="customerNumber" placeholder="Optional if already in Salesforce">
+                </div>
+                <div class="field full">
+                  <label class="required" for="siteAddress">Generator Site Address</label>
+                  <input id="siteAddress" name="siteAddress" required placeholder="Street, city, province, postal code">
+                </div>
+                <div class="field">
+                  <label class="required" for="contactName">Primary Contact Name</label>
+                  <input id="contactName" name="contactName" required>
+                </div>
+                <div class="field">
+                  <label class="required" for="contactEmail">Primary Contact Email</label>
+                  <input id="contactEmail" name="contactEmail" type="email" required>
+                </div>
+                <div class="field">
+                  <label class="required" for="contactPhone">Phone</label>
+                  <input id="contactPhone" name="contactPhone" required>
+                </div>
+                <div class="field">
+                  <label for="billingSame">Billing Information</label>
+                  <div class="check-row">
+                    <label><input id="billingSame" name="billingSame" type="checkbox"> Same as generator</label>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label for="billingAddress">Billing Address</label>
+                  <input id="billingAddress" name="billingAddress" placeholder="Required only if different from generator address">
+                </div>
+              </div>
+            </section>
+
+            <section class="section" data-section="1">
+              <h3>B. Material Information</h3>
+              <p class="section-intro">Structured fields make material data searchable later by heat value, ash, chlorine, volume, and approval status.</p>
+
+              <div class="grid">
+                <div class="field">
+                  <label class="required" for="materialName">Material Name</label>
+                  <input id="materialName" name="materialName" required placeholder="Example: Plastic production residue">
+                </div>
+                <div class="field">
+                  <label class="required" for="materialType">Material Type</label>
+                  <select id="materialType" name="materialType" required>
+                    <option value="">Select one</option>
+                    <option>Solid</option>
+                    <option>Liquid</option>
+                    <option>Sludge</option>
+                    <option>Powder</option>
+                    <option>Mixed</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="required" for="sourceProcess">Source Process</label>
+                  <input id="sourceProcess" name="sourceProcess" required placeholder="Process generating the material">
+                </div>
+                <div class="field">
+                  <label class="required" for="annualVolume">Estimated Annual Volume</label>
+                  <input id="annualVolume" name="annualVolume" type="number" min="0" required placeholder="Tonnes/year">
+                </div>
+                <div class="field">
+                  <label for="heatValue">Heat Value</label>
+                  <input id="heatValue" name="heatValue" type="number" min="0" step="0.01" placeholder="MJ/kg">
+                </div>
+                <div class="field">
+                  <label for="ash">Ash</label>
+                  <input id="ash" name="ash" type="number" min="0" step="0.01" placeholder="%">
+                </div>
+                <div class="field">
+                  <label for="moisture">Moisture</label>
+                  <input id="moisture" name="moisture" type="number" min="0" step="0.01" placeholder="%">
+                </div>
+                <div class="field">
+                  <label for="chlorine">Chlorine</label>
+                  <input id="chlorine" name="chlorine" type="number" min="0" step="0.01" placeholder="% or ppm">
+                </div>
+                <div class="field">
+                  <label class="required" for="packaging">Packaging / Shipping</label>
+                  <select id="packaging" name="packaging" required>
+                    <option value="">Select one</option>
+                    <option>Bulk truck</option>
+                    <option>Drum</option>
+                    <option>Tote</option>
+                    <option>Bale</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="required" for="intendedPlant">Intended Geocycle Plant</label>
+                  <select id="intendedPlant" name="intendedPlant" required>
+                    <option value="">Select one</option>
+                    <option>Bath, Ontario</option>
+                    <option>Joliette, Quebec</option>
+                    <option>Exshaw, Alberta</option>
+                    <option>Richmond, British Columbia</option>
+                    <option>To be determined</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label class="required">Material Confirmation</label>
+                  <div class="radio-row">
+                    <label><input name="hazardous" value="No" type="radio" required> Non-hazardous</label>
+                    <label><input name="hazardous" value="Needs review" type="radio"> Needs review</label>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label for="compositionNotes">Composition / Contaminants / Special Handling Notes</label>
+                  <textarea id="compositionNotes" name="compositionNotes" placeholder="List known ingredients, contaminants, odour, dust, pH, flash point, metals, or handling concerns."></textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="section" data-section="2">
+              <h3>C. Supporting Documents</h3>
+              <p class="section-intro">Uploaded documents become linked records instead of scattered email attachments.</p>
+
+              <div class="grid">
+                <div class="field full">
+                  <label class="required">Safety Data Sheet</label>
+                  <div class="uploader">
+                    <strong>Upload SDS</strong>
+                    <input id="sdsFile" name="sdsFile" type="file" accept=".pdf,.doc,.docx,.jpg,.png" required>
+                    <span>Accepted: PDF, Word, image. In production this would store to Salesforce Files, SharePoint, or governed Google Drive.</span>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label>Lab Report</label>
+                  <div class="uploader">
+                    <strong>Upload lab analysis</strong>
+                    <input id="labFile" name="labFile" type="file" accept=".pdf,.doc,.docx,.xlsx,.csv,.jpg,.png">
+                    <span>Optional at submission. If missing, the system creates a reminder task for Sales or Lab.</span>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label>Additional Documents</label>
+                  <div class="uploader">
+                    <strong>Upload photos, permits, or supporting files</strong>
+                    <input id="otherFiles" name="otherFiles" type="file" multiple>
+                  </div>
+                </div>
+              </div>
+
+              <div class="notice">File upload fields are shown for workflow design. This standalone page does not transmit files to a server.</div>
+            </section>
+
+            <section class="section" data-section="3">
+              <h3>D. Certification and Signature</h3>
+              <p class="section-intro">The customer confirms the submitted information before the record moves into Sales Review.</p>
+
+              <div class="grid">
+                <div class="field full">
+                  <label class="required">Certification</label>
+                  <div class="check-row">
+                    <label><input id="certify" name="certify" type="checkbox" required> I certify that the information provided is accurate to the best of my knowledge.</label>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="required" for="signerName">Authorized Signer Name</label>
+                  <input id="signerName" name="signerName" required>
+                </div>
+                <div class="field">
+                  <label class="required" for="signerTitle">Title</label>
+                  <input id="signerTitle" name="signerTitle" required>
+                </div>
+                <div class="field">
+                  <label class="required" for="signatureDate">Date</label>
+                  <input id="signatureDate" name="signatureDate" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="digitalSignature">Digital Signature</label>
+                  <div class="signature-pad" id="digitalSignature">Typed signature accepted</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="section" data-section="4">
+              <h3>Internal Review Workspace</h3>
+              <p class="section-intro">After submission, Sales, Lab, and Plant teams see the same structured record and approval status.</p>
+
+              <div class="summary" id="summary"></div>
+            </section>
+
+            <div class="actions">
+              <button class="button secondary" id="prevBtn" type="button">Previous</button>
+              <button class="button" id="saveBtn" type="button">Save Draft</button>
+              <button class="button primary" id="nextBtn" type="button">Next</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="side-stack">
+          <section class="panel side-panel">
+            <h3>Workflow Status</h3>
+            <div class="timeline">
+              <div class="timeline-item active"><span class="dot"></span><span>Customer Draft</span></div>
+              <div class="timeline-item"><span class="dot"></span><span>Submitted</span></div>
+              <div class="timeline-item"><span class="dot"></span><span>Sales Review</span></div>
+              <div class="timeline-item"><span class="dot"></span><span>Lab Review</span></div>
+              <div class="timeline-item"><span class="dot"></span><span>Plant Approval</span></div>
+              <div class="timeline-item"><span class="dot"></span><span>Salesforce Updated</span></div>
+            </div>
+          </section>
+
+          <section class="panel side-panel">
+            <h3>Dashboard Preview</h3>
+            <div class="metric-grid">
+              <div class="metric"><b id="completeScore">0%</b><span>Profile complete</span></div>
+              <div class="metric"><b>3</b><span>Open approvals</span></div>
+              <div class="metric"><b>1</b><span>Missing docs</span></div>
+              <div class="metric"><b>0</b><span>Manual entries</span></div>
+            </div>
+          </section>
+
+          <section class="panel side-panel">
+            <h3>AI Search Demo</h3>
+            <div class="ai-box">
+              <input id="aiQuery" placeholder="Ask: high heat low chlorine">
+              <button class="button" id="aiBtn" type="button">Search</button>
+              <div class="ai-result" id="aiResult">Try a query about heat value, chlorine, volume, SDS, lab report, or approval status.</div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const form = document.querySelector("#profileForm");
+    const sections = [...document.querySelectorAll(".section")];
+    const steps = [...document.querySelectorAll(".step")];
+    const prevBtn = document.querySelector("#prevBtn");
+    const nextBtn = document.querySelector("#nextBtn");
+    const saveBtn = document.querySelector("#saveBtn");
+    const errors = document.querySelector("#errors");
+    const summary = document.querySelector("#summary");
+    const completeScore = document.querySelector("#completeScore");
+    const signatureDate = document.querySelector("#signatureDate");
+    let currentStep = 0;
+
+    signatureDate.valueAsDate = new Date();
+
+    function requiredFieldsForStep(index) {
+      return [...sections[index].querySelectorAll("[required]")];
+    }
+
+    function fieldLabel(field) {
+      const label = form.querySelector(`label[for="${field.id}"]`);
+      if (label) return label.textContent.replace("*", "").trim();
+      const groupLabel = field.closest(".field")?.querySelector("label");
+      return groupLabel ? groupLabel.textContent.replace("*", "").trim() : field.name;
+    }
+
+    function validateStep(index) {
+      const missing = [];
+      const groupedRadioNames = new Set();
+
+      requiredFieldsForStep(index).forEach((field) => {
+        if (field.type === "radio") {
+          if (groupedRadioNames.has(field.name)) return;
+          groupedRadioNames.add(field.name);
+          if (!form.querySelector(`[name="${field.name}"]:checked`)) missing.push(fieldLabel(field));
+          return;
+        }
+
+        if (field.type === "checkbox" && !field.checked) {
+          missing.push(fieldLabel(field));
+          return;
+        }
+
+        if (!field.value) missing.push(fieldLabel(field));
+      });
+
+      errors.innerHTML = missing.map((item) => `<li>${item} is required.</li>`).join("");
+      errors.classList.toggle("show", missing.length > 0);
+      return missing.length === 0;
+    }
+
+    function updateCompletion() {
+      const required = [...form.querySelectorAll("[required]")];
+      const filled = required.filter((field) => {
+        if (field.type === "radio") return !!form.querySelector(`[name="${field.name}"]:checked`);
+        if (field.type === "checkbox") return field.checked;
+        return !!field.value;
+      });
+      const uniqueRequired = new Set(required.map((field) => field.type === "radio" ? field.name : field.id || field.name));
+      const uniqueFilled = new Set(filled.map((field) => field.type === "radio" ? field.name : field.id || field.name));
+      completeScore.textContent = `${Math.round((uniqueFilled.size / uniqueRequired.size) * 100)}%`;
+    }
+
+    function showStep(index) {
+      currentStep = Math.max(0, Math.min(index, sections.length - 1));
+      sections.forEach((section, sectionIndex) => section.classList.toggle("active", sectionIndex === currentStep));
+      steps.forEach((step, stepIndex) => {
+        step.classList.toggle("active", stepIndex === currentStep);
+        step.classList.toggle("done", stepIndex < currentStep);
+      });
+      prevBtn.disabled = currentStep === 0;
+      nextBtn.textContent = currentStep === sections.length - 1 ? "Submit Profile" : "Next";
+      errors.classList.remove("show");
+      if (currentStep === sections.length - 1) renderSummary();
+      updateCompletion();
+    }
+
+    function valueOf(name) {
+      const field = form.elements[name];
+      if (!field) return "";
+      if (field instanceof RadioNodeList) return field.value || "Not provided";
+      if (field.type === "file") return field.files.length ? [...field.files].map((file) => file.name).join(", ") : "Not uploaded";
+      if (field.type === "checkbox") return field.checked ? "Yes" : "No";
+      return field.value || "Not provided";
+    }
+
+    function renderSummary() {
+      const rows = [
+        ["Company", valueOf("companyName")],
+        ["Primary Contact", `${valueOf("contactName")} / ${valueOf("contactEmail")}`],
+        ["Material", valueOf("materialName")],
+        ["Material Type", valueOf("materialType")],
+        ["Annual Volume", `${valueOf("annualVolume")} tonnes/year`],
+        ["Heat / Ash / Chlorine", `${valueOf("heatValue")} MJ/kg / ${valueOf("ash")}% / ${valueOf("chlorine")}`],
+        ["Intended Plant", valueOf("intendedPlant")],
+        ["SDS", valueOf("sdsFile")],
+        ["Lab Report", valueOf("labFile")],
+        ["Next Status", "Submitted → Sales Review → Lab Review → Plant Approval"],
+        ["Salesforce Action", "Create or update Account, Contact, and Material Profile custom record"]
+      ];
+
+      summary.innerHTML = rows.map(([label, value]) => `
+        <div class="summary-row">
+          <strong>${label}</strong>
+          <span>${value}</span>
+        </div>
+      `).join("");
+    }
+
+    prevBtn.addEventListener("click", () => showStep(currentStep - 1));
+
+    nextBtn.addEventListener("click", () => {
+      if (currentStep < sections.length - 1) {
+        if (validateStep(currentStep)) showStep(currentStep + 1);
+        return;
+      }
+      alert("Submission complete. In production this would create the Salesforce-linked Material Profile record and start Sales Review.");
+    });
+
+    saveBtn.addEventListener("click", () => {
+      updateCompletion();
+      alert("Draft saved. In production this would save the portal draft and send reminders for missing information.");
+    });
+
+    steps.forEach((step) => {
+      step.addEventListener("click", () => {
+        const requested = Number(step.dataset.step);
+        if (requested <= currentStep || validateStep(currentStep)) showStep(requested);
+      });
+    });
+
+    form.addEventListener("input", updateCompletion);
+    form.addEventListener("change", updateCompletion);
+
+    document.querySelector("#aiBtn").addEventListener("click", () => {
+      const query = document.querySelector("#aiQuery").value.toLowerCase();
+      const heat = Number(valueOf("heatValue")) || 0;
+      const chlorine = Number(valueOf("chlorine")) || 0;
+      const volume = Number(valueOf("annualVolume")) || 0;
+      const material = valueOf("materialName");
+      const plant = valueOf("intendedPlant");
+      let answer = "I can answer using structured fields after the customer submits the profile.";
+
+      if (query.includes("heat") || query.includes("chlorine")) {
+        answer = `${material}: heat value ${heat || "not provided"} MJ/kg, chlorine ${chlorine || "not provided"}. This is ready for Lab Review once SDS and lab report are attached.`;
+      } else if (query.includes("volume")) {
+        answer = `${material}: estimated annual volume is ${volume || "not provided"} tonnes/year. This can later support marketing segmentation and capacity planning.`;
+      } else if (query.includes("sds") || query.includes("lab")) {
+        answer = `SDS status: ${valueOf("sdsFile")}. Lab report status: ${valueOf("labFile")}. Missing files would trigger an automatic reminder.`;
+      } else if (query.includes("approval") || query.includes("status")) {
+        answer = `Current status is Draft. After submission, the record routes to Sales Review, Lab Review, and Plant Approval for ${plant}.`;
+      }
+
+      document.querySelector("#aiResult").textContent = answer;
+    });
+
+    showStep(0);
+  </script>
+</body>
+</html>
